@@ -273,7 +273,7 @@
                 delBtn.onclick = async () => {
                     await window.api.removeFolder(folder);
                     delete folderStatuses[folder];
-                    renderGitPullList();
+                    li.remove();
                 };
 
                 li.appendChild(pathSpan);
@@ -311,9 +311,9 @@
                 delBtn.className = 'action-button';
                 delBtn.textContent = '🗑️';
                 delBtn.onclick = async () => {
-                    await window.api.removeFolder(folder);
-                    delete folderStatuses[folder];
-                    renderPackageList();
+                    await window.api.removeFolder(repo.folder);
+                    delete folderStatuses[repo.folder];
+                    li.remove();
                 };
 
                 // 오른쪽 박스에 image와 delBtn을 묶음
@@ -386,6 +386,7 @@
         document.getElementById('add').onclick = async () => {
             await window.api.addFolder();
             renderGitPullList();
+            renderPackageList();
         };
 
         document.getElementById('pull').onclick = async () => {
