@@ -1,4 +1,8 @@
 
+# Automation Process
+
+Automation Process is a desktop application built with Electron that helps you manage your projects by automating repetitive tasks. It provides two main features: a Git Puller to keep your local repositories up-to-date, and a Package Manager to check for outdated dependencies in your Node.js and Python projects.
+
 ---
 
 # 🛠 Automation Process
@@ -9,17 +13,37 @@ Node.js 기반의 Git 자동화 데스크톱 애플리케이션입니다.
 
 ---
 
-## 📦 설치 및 실행
+## How to Use
 
-```bash
-npm install
-npm run dist
-```
+### Development Mode
 
-* 빌드 후 실행 파일이 `dist/` 폴더에 생성됩니다.
-### 실행 방법
-* dev : `npm start`로 실행. `config.json`에 폴더 목록이 저장됨
-* Desktop App : `dist/` 내의 installer를 통해 앱을 설치해서 사용할 수도 있습니다.
+1.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+    This command installs all the necessary dependencies for the project, including Electron.
+
+2.  **Run the application:**
+    ```bash
+    npm start
+    ```
+    This command starts the application in development mode. In this mode, the application uses the `config.json` file located in the project's root directory to store the list of folders.
+
+### Installation Mode
+
+1.  **Build the application:**
+    ```bash
+    npm run dist
+    ```
+    This command builds the application for your operating system and creates an installer in the `dist/` directory.
+
+2.  **Install the application:**
+    Run the installer from the `dist/` directory to install the application on your system.
+
+3.  **Run the application:**
+    Once installed, you can launch the Automation Process application like any other desktop app. In this mode, the `config.json` file is automatically saved and loaded from the `userData` path provided by Electron.
+
+
 ---
 
 ## 🧩 주요 기능
